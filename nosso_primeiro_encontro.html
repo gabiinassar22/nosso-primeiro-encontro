@@ -1,0 +1,95 @@
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Nosso Primeiro Encontro 💌</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial; background: linear-gradient(180deg,#fff7fb,#fffafc); color:#5a4a4a; padding:24px; }
+  .card { max-width:720px; margin:28px auto; background: #fff; border-radius:16px; box-shadow: 0 8px 30px rgba(0,0,0,0.06); padding:28px; border:1px solid #f2dbe4; }
+  h1 { text-align:center; color:#d67893; margin:0 0 14px 0; font-size:30px; }
+  p { line-height:1.6; font-size:16px; margin:10px 0; }
+  .choices { display:flex; gap:12px; margin-top:18px; justify-content:center; flex-wrap:wrap; }
+  button.opt { background:#fdeff4; border:1px solid #f2dbe4; padding:12px 18px; border-radius:10px; cursor:pointer; font-weight:600; color:#8c5b70; box-shadow:0 4px 14px rgba(214,135,154,0.08); }
+  button.opt:active{ transform:translateY(1px); }
+  .subchoices { margin-top:20px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .hidden { display:none; text-align:center; margin-top:18px; font-weight:700; color:#8c5b70; }
+  .footer { margin-top:26px; text-align:center; color:#7a616d; font-size:15px; }
+  .qr-wrap { display:flex; gap:12px; align-items:center; justify-content:center; margin-top:16px; flex-direction:column; }
+  .qr-note { font-size:13px; color:#8c5b70; }
+  .btn-copy { margin-top:8px; font-size:13px; padding:8px 12px; border-radius:8px; border:none; background:#f8dce3; cursor:pointer; }
+  @media (max-width:520px){ .card{padding:18px;} h1{font-size:22px;} }
+</style>
+</head>
+<body>
+  <div class="card" role="main">
+    <h1>Nosso Primeiro Encontro 💌</h1>
+    <div>
+      <p>Toda a minha vida eu imaginei como seria ter um amor de contos de fada — sabe, aquele em que o grande amor da princesa a salva da torre ou a desperta com um beijo apaixonado.</p>
+      <p>Mas acho que eu cresci, e o amor de contos de fada acabou virando um amor bobo… ele não existe.</p>
+      <p><strong>Sabe qual amor existe?</strong><br/>Aquele em que a gente sorri o dia inteiro só de pensar em alguém.<br/>Aquele em que a gente se diverte quando está juntas e morre de saudade quando se separa.</p>
+      <p>O amor mais lindo é aquele em que tudo o que eu vejo e faço me faz lembrar de você. O amor mais lindo que existe é o meu por você. 💖</p>
+      <p>E é por isso que, por meio desta carta — que carrega todo o amor do mundo —, venho convidar a mulher mais linda, mais incrível, mais cheirosa e a que eu mais amo nesse mundo para o nosso <strong>primeiro encontro</strong>.</p>
+      <p style="text-align:center; font-weight:700;">Então, meu amor…<br/>Você aceita sair comigo no nosso primeiro encontro?</p>
+
+      <div class="choices" aria-label="opções principais">
+        <button class="opt" id="btn-sim">Sim</button>
+        <button class="opt" id="btn-comcer">Com certeza</button>
+      </div>
+
+      <div class="subchoices" aria-label="opções secundárias">
+        <button class="opt" id="btn-intimo">Um encontro mais íntimo</button>
+        <button class="opt" id="btn-nossa-cara">Um encontro mais a nossa cara</button>
+      </div>
+
+      <div id="msg" class="hidden" role="status" aria-live="polite"></div>
+
+      <div class="footer">
+        <p>Assim que a mulher mais linda desse mundo marcar as opções, por favor, envie a foto das respostas para o seu contato favorito desse mundo (eu 💌).<br/>As informações do encontro serão passadas em seguida.</p>
+        <p style="font-weight:700; margin-top:10px;">Eu te amo, minha vida.<br/>Feliz um mês pra gente! ❤️</p>
+
+        <div class="qr-wrap">
+          <div class="qr-note">QR code pronto para imprimir e colar na carta (aponta para um link público - substitua pelo link final após publicar)</div>
+          <img id="qrimg" src="" alt="QR Code para a carta" style="width:160px;height:160px;border-radius:8px;background:#fff;padding:8px;border:1px solid #f2dbe4;" />
+          <button class="btn-copy" id="copy-link">Copiar link para compartilhar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  function showMsg(text){
+    const el = document.getElementById('msg');
+    el.textContent = text;
+    el.classList.remove('hidden');
+    // simple animation
+    el.style.opacity = '0';
+    setTimeout(()=>el.style.opacity='1', 20);
+  }
+
+  document.getElementById('btn-sim').addEventListener('click', ()=>{
+    showMsg('Sabia que você ia dizer sim 💞');
+  });
+  document.getElementById('btn-comcer').addEventListener('click', ()=>{
+    showMsg('Claro que você diria com certeza 😍');
+  });
+  document.getElementById('btn-intimo').addEventListener('click', ()=>{
+    showMsg('Hmmm… vai ser só nosso, então 😘');
+  });
+  document.getElementById('btn-nossa-cara').addEventListener('click', ()=>{
+    showMsg('Sabia que você escolheria o mais a nossa cara 🌸');
+  });
+
+  // --- QR image set by filename replaced server-side or via manual step ---
+  // Default placeholder link (please replace with your final public URL after you upload)
+  const placeholderLink = "https://example.com/nosso_primeiro_encontro.html";
+  // Set QR image src to a data URL if available (the generator will replace this line with an actual QR PNG filename)
+  document.getElementById('qrimg').src = "nosso_primeiro_encontro_qr.png";
+  document.getElementById('copy-link').addEventListener('click', ()=>{
+    navigator.clipboard && navigator.clipboard.writeText(placeholderLink);
+    alert('Link copiado: ' + placeholderLink + '\nSubstitua pelo link final após publicar.');
+  });
+</script>
+</body>
+</html>
